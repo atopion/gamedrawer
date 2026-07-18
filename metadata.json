@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [
+            { "Name": "atopion" }
+        ],
+        "Category": "Gaming",
+        "Description": "A beautiful game drawer, showing all your games with their glorious box art.",
+        "Icon": "input-gaming",
+        "Id": "com.atopion.gamedrawer",
+        "Name": "Game Drawer",
+        "License": "GPL-3.0-or-later",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}
