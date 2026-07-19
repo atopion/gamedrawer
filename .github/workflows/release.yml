@@ -1,0 +1,30 @@
+name: Release Plasmoid
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install zip utility
+        run: sudo apt-get update && sudo apt-get install -y zip
+
+      - name: Create .plasmoid package
+        run: |
+          FILE_NAME="com.atopion.gamedrawer.plasmoid"
+          zip -r "$FILE_NAME" . -x "*.git*" ".github/*" "README.md" "screenshot.png"
+          echo "FILE_NAME=$FILE_NAME" >> $GITHUB_ENV
+
+      - name: Upload Release Asset
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ${{ env.FILE_NAME }}
